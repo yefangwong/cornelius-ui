@@ -1,0 +1,41 @@
+{
+  "name": "cornelius-ui",
+  "version": "1.0.0",
+  "description": "CorneliusUI (gt = gift): Mobile-first RWD, ESG-oriented lightweight semantic CSS & Web Components design system.",
+  "type": "module",
+  "main": "./src/index.js",
+  "style": "./src/index.css",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./css": "./src/index.css",
+    "./tokens": "./src/tokens.css"
+  },
+  "dependencies": {
+    "vue": "^3.5.30"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.9",
+    "vite": "^8.4.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yefangwong/cornelius-ui.git"
+  },
+  "license": "MIT",
+  "keywords": [
+    "cornelius-ui",
+    "design-system",
+    "rwd",
+    "esg",
+    "green-software",
+    "web-components",
+    "css-tokens",
+    "vue3",
+    "quasar"
+  ]
+}

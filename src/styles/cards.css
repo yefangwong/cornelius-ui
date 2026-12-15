@@ -74,3 +74,10 @@
   font-size: 13px;
   font-weight: var(--cui-fw-medium);
 }
+
+@media (max-width: 768px) {
+  .cui-stat-label,
+  .cui-stat-trend {
+    font-size: 14.5px;
+  }
+}

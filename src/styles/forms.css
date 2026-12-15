@@ -55,6 +55,10 @@
 }
 
 @media (max-width: 640px) {
+  .cui-label {
+    font-size: 14.5px;
+  }
+
   .cui-input,
   .cui-select {
     font-size: 16px;

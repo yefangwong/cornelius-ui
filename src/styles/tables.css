@@ -40,3 +40,13 @@
 .cui-table tr:hover td {
   background-color: #F8FAF8;
 }
+
+@media (max-width: 768px) {
+  .cui-table th {
+    font-size: 14px;
+  }
+
+  .cui-table td {
+    font-size: 15px;
+  }
+}

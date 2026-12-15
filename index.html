@@ -27,31 +27,36 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      height: var(--doc-nav-height);
-      background: rgba(255, 255, 255, 0.9);
+      min-height: var(--doc-nav-height);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--doc-border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 0 32px;
+      gap: 12px;
+      padding: 8px 32px;
     }
     .doc-brand {
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
+      white-space: nowrap;
       font-weight: 700;
       font-size: 16px;
       color: #1d1d1f;
       text-decoration: none;
     }
     .doc-brand-badge {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
       background: rgba(226, 109, 56, 0.12);
       color: var(--cui-primary, #e26d38);
-      padding: 3px 8px;
+      padding: 3px 10px;
       border-radius: 12px;
     }
     .doc-category-nav {
@@ -59,10 +64,15 @@
       align-items: center;
       gap: 6px;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
       padding: 4px 0;
     }
+    .doc-category-nav::-webkit-scrollbar {
+      display: none;
+    }
     .doc-nav-pill {
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 500;
       color: #515154;
       padding: 6px 14px;
@@ -70,6 +80,7 @@
       text-decoration: none;
       transition: all 0.2s ease;
       white-space: nowrap;
+      flex-shrink: 0;
     }
     .doc-nav-pill:hover {
       background: rgba(0, 0, 0, 0.06);
@@ -179,7 +190,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 8px 12px;
       margin-bottom: 6px;
     }
     .doc-unit-title-wrap {
@@ -203,9 +215,9 @@
       border-radius: 6px;
     }
     .doc-unit-desc {
-      font-size: 13.5px;
+      font-size: 15px;
       color: #515154;
-      line-height: 1.55;
+      line-height: 1.6;
       margin: 6px 0 0 0;
     }
     .doc-tip-bar {
@@ -228,7 +240,7 @@
       border-bottom: 1px solid rgba(0, 0, 0, 0.05);
     }
     .doc-preview-label {
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -242,10 +254,15 @@
     /* 專屬深色程式碼區塊 */
     .doc-code-wrapper {
       background: #18181b;
+      max-width: 100%;
     }
     .code-editor {
       background-color: #18181b;
+      max-width: 100%;
       overflow: hidden;
+    }
+    .step-content .code-editor {
+      border-radius: 10px;
     }
     .code-header {
       display: flex;
@@ -295,10 +312,11 @@
       padding: 16px 20px;
       margin: 0;
       font-family: 'JetBrains Mono', 'SF Mono', Consolas, 'Courier New', monospace;
-      font-size: 13px;
+      font-size: 13.5px;
       line-height: 1.65;
       color: #f4f4f5;
       overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       white-space: pre;
       tab-size: 2;
     }
@@ -376,19 +394,34 @@
       margin-top: 2px;
       box-shadow: 0 2px 6px rgba(226, 109, 56, 0.35);
     }
-    .step-content { flex: 1; }
+    .step-content {
+      flex: 1;
+      min-width: 0;
+      max-width: 100%;
+    }
     .step-title {
       font-weight: 700;
-      font-size: 15px;
+      font-size: 16px;
       color: var(--cui-text-title);
       margin-bottom: 4px;
     }
 
     @media (max-width: 900px) {
-      .doc-topbar { padding: 0 16px; }
+      .doc-topbar {
+        flex-wrap: wrap;
+        padding: 10px 16px;
+        gap: 8px;
+      }
+      .doc-category-nav {
+        width: 100%;
+      }
       .doc-container { padding: 20px 14px 60px; }
       .doc-hero { padding: 24px 20px; border-radius: 14px; }
       .doc-hero h1 { font-size: 22px; }
+      .doc-hero p { font-size: 15.5px; }
+      .doc-unit-header { padding: 18px 16px 14px; }
+      .doc-preview-canvas { padding: 18px 16px; }
+      .doc-section { scroll-margin-top: 108px; }
       .search-demo-grid { grid-template-columns: 1fr; gap: 12px; }
       .search-demo-subgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
       .grid-2, .grid-3 { grid-template-columns: 1fr; gap: 14px; }
@@ -1180,12 +1213,12 @@
         <p class="doc-section-desc">如何在 Spring Boot / Thymeleaf 網頁中引入此設計庫。</p>
       </div>
 
-      <div class="doc-component-unit" style="padding: 28px;">
+      <div class="doc-component-unit setup-card" style="padding: 28px;">
         <div class="step-item">
           <div class="step-badge">1</div>
           <div class="step-content">
             <div class="step-title">在 HTML 頁面引入 CSS 樣式檔</div>
-            <p style="font-size: 13.5px; color: var(--cui-text-secondary); margin: 0 0 8px 0;">在 <code>&lt;head&gt;</code> 標籤內加入這行：</p>
+            <p style="font-size: 15px; color: var(--cui-text-secondary); margin: 0 0 10px 0;">在 <code>&lt;head&gt;</code> 標籤內加入這行：</p>
             <div class="code-editor">
               <div class="code-header">
                 <div class="code-dots"><div class="code-dot red"></div><div class="code-dot yellow"></div><div class="code-dot green"></div></div>
@@ -1201,7 +1234,7 @@
           <div class="step-badge">2</div>
           <div class="step-content">
             <div class="step-title">（選用）如果有使用彈跳視窗，在頁尾引入 JS 檔</div>
-            <p style="font-size: 13.5px; color: var(--cui-text-secondary); margin: 0 0 8px 0;">在 <code>&lt;/body&gt;</code> 結束前加入：</p>
+            <p style="font-size: 15px; color: var(--cui-text-secondary); margin: 0 0 10px 0;">在 <code>&lt;/body&gt;</code> 結束前加入：</p>
             <div class="code-editor">
               <div class="code-header">
                 <div class="code-dots"><div class="code-dot red"></div><div class="code-dot yellow"></div><div class="code-dot green"></div></div>
@@ -1217,7 +1250,7 @@
           <div class="step-badge">3</div>
           <div class="step-content">
             <div class="step-title">直接複製上方任何元件的 HTML 貼上使用！</div>
-            <p style="font-size: 13.5px; color: var(--cui-text-secondary); margin: 0;">只要在 HTML 加上 <code>cui-input</code>、<code>cui-btn</code> 或 <code>cui-select</code> 等 Class，就能立刻擁有精美樣式。</p>
+            <p style="font-size: 15px; color: var(--cui-text-secondary); margin: 0;">只要在 HTML 加上 <code>cui-input</code>、<code>cui-btn</code> 或 <code>cui-select</code> 等 Class，就能立刻擁有精美樣式。</p>
           </div>
         </div>
       </div>

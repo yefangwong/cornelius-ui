@@ -1,8 +1,6 @@
-# Gift Project # gt — CorneliusUI
+# CorneliusUI
 
-> **2015–2026｜`gt = gift`（天份／恩賜）**  
-> 2015 年設立此倉庫時，只有一句 `Gift Project # gt` 與一個向主禱告的初心：**「願上天藉由這個網站，成為別人的祝福」**，並紀念主恩與母親的養育之恩。  
-> 2026 年 12 月 15 日，正式將 `gt` 承接給 **CorneliusUI** 作為開源本體，開放給所有需要輕量、可靠、對環境與使用者友善的前端專案。
+> Mobile-first **RWD** & **ESG-oriented** lightweight semantic CSS (`~3 KB` gzip, zero external CDN) and Web Components design system for **Vue 3**, **Quasar**, **Spring Boot**, and **.NET**.
 
 ---
 
@@ -57,6 +55,12 @@ import { registerCorneliusWebComponents } from 'cornelius-ui';
 // 或直接引入 src/index.css 與 src/index.js
 registerCorneliusWebComponents();
 ```
+
+---
+
+## 🌱 Origin & Dedication
+
+Originally created in 2015 as *Gift Project (`gt`)* with a simple wish to be a blessing to others, and dedicated in gratitude to faith and family. Refactored and open-sourced in 2026 as **CorneliusUI**.
 
 ---
 

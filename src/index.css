@@ -4,10 +4,10 @@
  */
 @import './tokens.css';
 @import './typography.css';
-@import './components/buttons.css';
-@import './components/cards.css';
-@import './components/forms.css';
-@import './components/dialogs.css';
-@import './components/badges.css';
-@import './components/tables.css';
-@import './components/grid.css';
+@import './styles/buttons.css';
+@import './styles/cards.css';
+@import './styles/forms.css';
+@import './styles/dialogs.css';
+@import './styles/badges.css';
+@import './styles/tables.css';
+@import './styles/grid.css';

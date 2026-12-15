@@ -31,15 +31,17 @@
 ## 📂 目錄結構
 
 ```text
-gt/
+cornelius-ui/
 ├── LICENSE                # MIT License (2015-2026)
 ├── package.json           # cornelius-ui 套件定義 (ESM / CSS exports)
+├── index.html             # 線上元件庫手冊 (cui-* Playground)
 └── src/
     ├── index.js           # Web Components 註冊入口 (<cornelius-button>)
     ├── index.css          # CorneliusUI 樣式總入口
     ├── tokens.css         # 設計系統 Design Tokens (色彩、間距、圓角、陰影)
     ├── typography.css     # 字體與等寬數字排版規範
-    └── components/        # cui-* 語意元件 CSS 與 .ce.vue / .vue 元件
+    ├── styles/            # 純自研 cui-* 元件 CSS（零框架依賴層）
+    └── components/        # Vue 3 / Web Components (.ce.vue, .vue, Quasar 封裝)
 ```
 
 ---

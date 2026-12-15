@@ -1,6 +1,7 @@
-import { registerCorneliusWebComponents } from './index.js';
+import { registerCorneliusWebComponents, enableKeyboardFormNav } from './index.js';
 
 registerCorneliusWebComponents();
+enableKeyboardFormNav();
 
 window.CorneliusUI = {
   openDialog(id) {

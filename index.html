@@ -459,7 +459,7 @@
 
     <!-- 頂部大橫幅 -->
     <div class="doc-hero">
-      <div class="doc-hero-sub">Hong Fang Design System</div>
+      <div class="doc-hero-sub">CorneliusUI Design System</div>
       <h1><span class="hero-brand">CorneliusUI</span> <span class="hero-subtitle">視覺元件庫</span></h1>
       <p>
         專門為 CSP 系統設計的 UI 元件。每個元件都有「效果預覽」和「直接複製的 HTML」，不用記複雜語法，按右上角<b>「複製」</b>按鈕直接貼到您的網頁即可使用！
@@ -670,6 +670,54 @@
   <span class="c-tag">&lt;button</span> <span class="c-attr">type</span>=<span class="c-str">"button"</span> <span class="c-attr">class</span>=<span class="c-str">"cui-btn cui-btn-primary cui-btn-pill"</span> <span class="c-attr">style</span>=<span class="c-str">"height: 44px; width: 100%;"</span><span class="c-tag">&gt;</span>
     <span class="c-tag">&lt;i</span> <span class="c-attr">class</span>=<span class="c-str">"fa-solid fa-magnifying-glass"</span><span class="c-tag">&gt;&lt;/i&gt;</span> 搜尋
   <span class="c-tag">&lt;/button&gt;</span>
+<span class="c-tag">&lt;/div&gt;</span></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1.4 鍵盤快速跳格表單 (Keyboard Arrow Navigation) -->
+      <div class="doc-component-unit">
+        <div class="doc-unit-header">
+          <div class="doc-unit-meta">
+            <div class="doc-unit-title-wrap">
+              <h3 class="doc-unit-title">鍵盤方向鍵跳格表單 (Arrow Key Navigation)</h3>
+            </div>
+            <span class="doc-unit-class-pill">data-cui-keyboard-nav</span>
+          </div>
+          <p class="doc-unit-desc">
+            外層加上 <code>data-cui-keyboard-nav</code> 並呼叫 <code>enableKeyboardFormNav()</code>，輸入完畢按 <b>↓（向下鍵）</b> 或游標在最尾端時按 <b>→（向右鍵）</b>，即可自動跳到下一個輸入框（零框架依賴，不需包 Quasar）。
+          </p>
+        </div>
+
+        <div class="doc-preview-canvas">
+          <div class="doc-preview-label">👁️ 實際效果預覽（請點入第一格打字後按 ↓ 或 → 測試）：</div>
+          <div class="cui-grid cui-grid-3" data-cui-keyboard-nav style="max-width: 780px;">
+            <div class="cui-form-group" style="margin-bottom: 0;">
+              <label class="cui-label">1. 員工編號</label>
+              <input type="text" class="cui-input" placeholder="輸入後按 ↓ 或 →" />
+            </div>
+            <div class="cui-form-group" style="margin-bottom: 0;">
+              <label class="cui-label">2. 姓名</label>
+              <input type="text" class="cui-input" placeholder="自動跳到這格" />
+            </div>
+            <div class="cui-form-group" style="margin-bottom: 0;">
+              <label class="cui-label">3. 聯絡電話</label>
+              <input type="text" class="cui-input" placeholder="再按 ↑ 或 ← 返回" />
+            </div>
+          </div>
+        </div>
+
+        <div class="doc-code-wrapper">
+          <div class="code-editor">
+            <div class="code-header">
+              <div class="code-dots"><div class="code-dot red"></div><div class="code-dot yellow"></div><div class="code-dot green"></div></div>
+              <div class="code-filename">HTML + JS 程式碼</div>
+              <button type="button" class="code-copy-btn" onclick="copyCode(this)">📋 複製程式碼</button>
+            </div>
+            <pre class="code-content"><span class="c-tag">&lt;div</span> <span class="c-attr">class</span>=<span class="c-str">"cui-grid cui-grid-3"</span> <span class="c-attr">data-cui-keyboard-nav</span><span class="c-tag">&gt;</span>
+  <span class="c-tag">&lt;input</span> <span class="c-attr">type</span>=<span class="c-str">"text"</span> <span class="c-attr">class</span>=<span class="c-str">"cui-input"</span> <span class="c-attr">placeholder</span>=<span class="c-str">"員工編號"</span> <span class="c-tag">/&gt;</span>
+  <span class="c-tag">&lt;input</span> <span class="c-attr">type</span>=<span class="c-str">"text"</span> <span class="c-attr">class</span>=<span class="c-str">"cui-input"</span> <span class="c-attr">placeholder</span>=<span class="c-str">"姓名"</span> <span class="c-tag">/&gt;</span>
+  <span class="c-tag">&lt;input</span> <span class="c-attr">type</span>=<span class="c-str">"text"</span> <span class="c-attr">class</span>=<span class="c-str">"cui-input"</span> <span class="c-attr">placeholder</span>=<span class="c-str">"聯絡電話"</span> <span class="c-tag">/&gt;</span>
 <span class="c-tag">&lt;/div&gt;</span></pre>
           </div>
         </div>
@@ -1118,7 +1166,7 @@
       <div class="doc-section-header">
         <div class="doc-section-badge">🎨 基礎樣式</div>
         <h2 class="doc-section-title">品牌顏色與字體 (Colors & Typography)</h2>
-        <p class="doc-section-desc">名片標準暖磚橙與等寬數字排版。</p>
+        <p class="doc-section-desc">品牌自訂主題色（預設暖磚橙，可依客戶需求覆寫 CSS 變數）與等寬數字排版。</p>
       </div>
 
       <!-- 5.1 品牌顏色 -->
@@ -1127,7 +1175,7 @@
           <div class="doc-unit-meta">
             <div class="doc-unit-title-wrap">
               
-              <h3 class="doc-unit-title">鴻方名片標準顏色</h3>
+              <h3 class="doc-unit-title">品牌標準色盤 (Brand Palette — 支援客戶自訂主題色)</h3>
             </div>
             <span class="doc-unit-class-pill">CSS 變數</span>
           </div>

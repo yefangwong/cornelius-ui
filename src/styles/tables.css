@@ -6,7 +6,9 @@
   border-radius: var(--cui-radius-md);
   border: 1px solid var(--cui-border);
   box-shadow: var(--cui-shadow-card);
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
 }
 
 .cui-table {
@@ -44,9 +46,11 @@
 @media (max-width: 768px) {
   .cui-table th {
     font-size: 14px;
+    white-space: nowrap;
   }
 
   .cui-table td {
     font-size: 15px;
+    white-space: nowrap;
   }
 }
